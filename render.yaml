@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: faz-um-orcamento-ai
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run seed
+    startCommand: npm start
+    envVars:
+      - key: APP_URL
+        sync: false
+      - key: TRUST_PROXY
+        value: "1"
+      # Opcional: descomente para habilitar envio de e-mail
+      # - key: SMTP_HOST
+      #   sync: false
+      # - key: SMTP_PORT
+      #   value: 587
+      # - key: SMTP_USER
+      #   sync: false
+      # - key: SMTP_PASS
+      #   sync: false
